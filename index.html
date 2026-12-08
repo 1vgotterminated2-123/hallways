@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4dc">
+<title>HALL PASS — Corridor Optimization Department</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Hall Pass home"><span class="brand-icon">↗</span> HALL<span>PASS</span></a>
+  <div class="department">DEPARTMENT OF PEOPLE GOING PLACES <span>· EST. FIVE MINUTES AGO</span></div>
+  <button id="helpBtn" class="tiny-btn">HOW TO PLAY?</button>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">A VERY SERIOUS SIMULATION</div>
+    <h1>Make the hallway<br><em>less hallway.</em></h1>
+    <p>Your job: get a crowd from <b>A</b> to <b>B</b>. Your tools: walls, barriers, and questionable public funding.</p>
+  </section>
+
+  <section class="game-shell">
+    <div class="game-head">
+      <div><div class="level-kicker" id="levelKicker">LEVEL 01 / 05</div><h2 id="levelName">The Monday Morning Migration</h2></div>
+      <div class="level-actions">
+        <button id="prevLevel" class="icon-btn" aria-label="Previous level">←</button>
+        <button id="nextLevel" class="icon-btn" aria-label="Next level">→</button>
+        <button id="editorBtn" class="secondary-btn">✎ Level editor</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>PEOPLE ARRIVED</span><b id="arrived">0 / 24</b></div>
+      <div class="stat"><span>AVERAGE TRAVEL TIME</span><b id="avgTime">—</b></div>
+      <div class="stat"><span>HALLWAY EFFICIENCY</span><b id="efficiency">—</b></div>
+      <div class="stat mood"><span>OFFICIAL VIBE</span><b id="vibe">Awaiting chaos</b></div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board-labels"><span>START: A</span><span>DESTINATION: B</span></div>
+      <div id="board" class="board" role="grid" aria-label="Hallway grid"></div>
+      <div class="board-legend">
+        <span><i class="dot person"></i> people</span><span><i class="dot wall"></i> obstruction</span>
+        <span><i class="dot empty"></i> walkable floor</span><span><i class="dot start"></i> A → B</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tool-group">
+        <span class="control-label">CONSTRUCTION TOOLS</span>
+        <button class="tool active" data-tool="wall"><span>▰</span> Wall <kbd>1</kbd></button>
+        <button class="tool" data-tool="erase"><span>⌫</span> Demolish <kbd>2</kbd></button>
+        <button class="tool" data-tool="floor"><span>▦</span> Floor <kbd>3</kbd></button>
+      </div>
+      <div class="run-group">
+        <button id="resetBtn" class="secondary-btn">↺ Reset layout</button>
+        <button id="runBtn" class="run-btn">▶ LET THE PEOPLE LOOSE</button>
+      </div>
+    </div>
+    <div class="hint" id="hint">Psst: try adding walls to split the crowd into separate lanes. More walls ≠ more better.</div>
+    <div class="result" id="result" hidden></div>
+  </section>
+
+  <section class="below">
+    <div class="editor-panel" id="editorPanel" hidden>
+      <div class="panel-top"><div><div class="eyebrow">BUILD YOUR OWN DISASTER</div><h2>Level editor</h2></div><button id="closeEditor" class="tiny-btn">CLOSE ×</button></div>
+      <p>Make a layout, pick a crowd size, then test it. Start and finish tiles are fixed for now. Your custom level stays in this browser.</p>
+      <div class="editor-fields">
+        <label>Level name <input id="customName" maxlength="34" value="My Extremely Normal Hallway"></label>
+        <label>People <select id="customCount"><option>12</option><option selected>24</option><option>36</option><option>48</option></select></label>
+      </div>
+      <div class="editor-actions"><button id="saveLevel" class="run-btn">SAVE & PLAY MY LEVEL</button><button id="exportLevel" class="secondary-btn">Copy level code</button><button id="importLevel" class="secondary-btn">Import code</button></div>
+      <p class="micro" id="editorMessage">Tip: click or drag on the grid to build. Your level is saved locally, not uploaded anywhere.</p>
+    </div>
+    <div class="briefing">
+      <div class="brief-card"><div class="eyebrow">THE SCIENCE BIT</div><h3>Why would a wall help?</h3><p>In a crowd, everyone choosing the same obvious route can create a bottleneck. A carefully placed obstruction can divide traffic, reduce head-on conflicts, and make movement more predictable.</p><p class="disclaimer">This is a playful toy model, not a real-world evacuation planner. Real buildings need professional safety design.</p></div>
+      <div class="brief-card quote"><div class="eyebrow">MANAGEMENT SAYS</div><h3>“We believe in an open-door policy.”</h3><p>“Unless the door is causing congestion. Then we believe in putting a wall in front of it.”</p><span>— Regional Hallway Manager</span></div>
+    </div>
+  </section>
+  <footer>HALL PASS © 2026 · Please walk, do not sprint, unless the bell already rang.</footer>
+</main>
+
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal"><button class="modal-close" id="closeHelp">×</button><div class="eyebrow">EMPLOYEE ORIENTATION</div><h2>Welcome to Hall Pass.</h2>
+    <p>Get every tiny commuter from <b>A</b> to <b>B</b> as quickly as possible. Click tiles to place walls, then run the simulation.</p>
+    <ul><li><b>Wall:</b> blocks a tile and can split traffic into lanes.</li><li><b>Demolish:</b> removes a wall.</li><li><b>Floor:</b> restores an empty tile.</li><li><b>Reset:</b> restores the level's original layout.</li></ul>
+    <p>People move in little waves. Crowding slows them down, and crossing paths can cause extra delays. A good layout balances short routes with room to move.</p>
+    <button id="gotIt" class="run-btn">I AM QUALIFIED (probably)</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
